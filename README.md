@@ -1,49 +1,49 @@
-# Discretionary Pairs Execution Desk
+# Buy-Side DCF & LBO Valuation Engine
 
-![CI Workflow](https://github.com/stefan931025-sys/Discretionary-Pairs-Execution-Desk/actions/workflows/ci.yml/badge.svg)
+![CI Workflow](https://github.com/stefan931025-sys/buy-side-dcf-lbo-engine/actions/workflows/ci.yml/badge.svg)
 ![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-Interactive terminal dashboard combining statistical cointegration, mean-reverting statistical arbitrage pairs execution, and GARCH volatility regime filters.
+Institutional 3-statement Discounted Cash Flow (DCF) valuation engine and Leveraged Buyout (LBO) sensitivity suite designed for buy-side fundamental equity research, private credit, and special situations analysis[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span).
 
-## 🚀 Features & Quantitative Methodology
+## 🚀 Features & Financial Methodology
 
-* **Statistical Cointegration & Z-Score Engine:** Tracks spread divergence across asset pairs, triggering trade entry signals at user-defined Z-score cutoffs ($\vert{}Z\vert{} \ge 2.0$).
-* **GARCH Volatility Filter:** Dynamically assesses market volatility regimes to suppress trade execution during binary catalyst events or structural regime shifts.
-* **Terminal Interface:** Interactive CLI and dashboard interface located in `core/` for real-time risk monitoring and order execution control.
+* **Dynamic WACC Calculation:** Computes Weighted Average Cost of Capital incorporating corporate tax shields, CAPM cost of equity, and target capital structure weights[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span).
+* **5-Year Unlevered Free Cash Flow (FCFF) Projections:** Models operating cash flows, capital expenditures, working capital deltas, Gordon Growth terminal values, and enterprise-to-equity value bridges[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span).
+* **LBO Debt Schedule & Returns Attribution:** Simulates mandatory amortization, cash sweeps, debt paydown, and sponsor IRR / MOIC sensitivity matrices across entry and exit multiples[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span).
+* **Scenario Sensitivity:** Evaluates Bull, Base, and Bear operating cases alongside WACC vs. Terminal Growth sensitivity tables[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span).
 
 ---
 
 ## 📊 Mathematical Specifications
 
-### 1. Spread and Z-Score Calculation
+### 1. Weighted Average Cost of Capital (WACC)
 
-$$S_t = Y_t - \gamma Y_{2,t}$$
+$$\text{WACC} = \left(\frac{E}{V} \cdot R_e\right) + \left(\frac{D}{V} \cdot R_d \cdot (1 - T_c)\right)$$
 
-$$Z_t = \frac{S_t - \mu_t}{\sigma_t}$$
+### 2. Enterprise Value & Gordon Growth Terminal Value
 
-Where $\gamma$ is the hedge ratio derived via Ordinary Least Squares (OLS) or cointegration regression, and $\mu_t, \sigma_t$ represent the rolling mean and standard deviation of the spread.
+$$\text{EV} = \sum_{t=1}^{5} \frac{\text{FCFF}_t}{(1 + \text{WACC})^t} + \frac{\text{FCFF}_5 (1 + g)}{(\text{WACC} - g)(1 + \text{WACC})^5}$$
 
-### 2. GARCH(1,1) Volatility Filtering
+### 3. Sponsor Internal Rate of Return (IRR)
 
-$$\sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2$$
-
-Used to filter out high-variance macro regimes where linear mean reversion breaks down.
+$$\text{IRR} = \left(\frac{\text{Exit Equity}}{\text{Initial Sponsor Equity}}\right)^{\frac{1}{n}} - 1$$
 
 ---
 
 ## 📁 Repository Structure
 
 ```text
-Discretionary-Pairs-Execution-Desk/
-├── .devcontainer/     # Devcontainer configuration for Codespaces
+buy-side-dcf-lbo-engine/
+├── .devcontainer/             # Devcontainer configuration for Codespaces[span_15](start_span)[span_15](end_span)[span_16](start_span)[span_16](end_span)
 ├── .github/
 │   └── workflows/
-│       └── ci.yml     # GitHub Actions automated test workflow
+│       └── ci.yml             # GitHub Actions automated test workflow[span_17](start_span)[span_17](end_span)[span_18](start_span)[span_18](end_span)
 ├── core/
-│   └── dashboard.py   # Interactive CLI & pairs execution dashboard
+│   └── financial_valuation_engine.py # DCF & LBO valuation modules[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span)
 ├── tests/
-│   └── test_pairs_execution.py # Automated pytest suite
-├── main.py            # Main execution pipeline script
-├── repo_auditor.py    # Static AST analysis governance tool
-├── requirements
+│   └── test_valuation_engine.py # Automated pytest suite[span_21](start_span)[span_21](end_span)[span_22](start_span)[span_22](end_span)
+├── main.py                    # Main execution pipeline script[span_23](start_span)[span_23](end_span)[span_24](start_span)[span_24](end_span)
+├── repo_auditor.py            # Static AST analysis governance tool[span_25](start_span)[span_25](end_span)[span_26](start_span)[span_26](end_span)
+├── requirements.txt           # Python dependencies[span_27](start_span)[span_27](end_span)[span_28](start_span)[span_28](end_span)
+└── README.md                  # System documentation[span_29](start_span)[span_29](end_span)[span_30](start_span)[span_30](end_span)
