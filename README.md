@@ -1,51 +1,49 @@
-# Buy-Side DCF & LBO Valuation Engine
+# Discretionary Pairs Execution Desk
 
+![Discretionary Pairs Execution Desk CI](https://github.com/stefan931025-sys/Discretionary-Pairs-Execution-Desk/actions/workflows/ci.yml/badge.svg)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
 ![License MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Institutional 3-statement Discounted Cash Flow (DCF) valuation engine and Leveraged Buyout (LBO) sensitivity suite designed for buy-side fundamental equity research, private credit, and special situations analysis.
+A discretionary relative-value pairs execution and monitoring desk designed to evaluate cointegrated spread dislocations, manage leg sizing and risk limits, and support structured trade execution.
 
 ---
 
-## Features & Financial Methodology
+## Core Capabilities & Workflow
 
-* **Dynamic WACC Calculation:** Computes Weighted Average Cost of Capital incorporating corporate tax shields, CAPM cost of equity, and target capital structure weights.
-* **5-Year Unlevered Free Cash Flow (FCFF) Projections:** Models operating cash flows, capital expenditures, working capital deltas, Gordon Growth terminal values, and enterprise-to-equity value bridges.
-* **LBO Debt Schedule & Returns Attribution:** Simulates mandatory amortization, cash sweeps, debt paydown, and sponsor IRR / MoIC sensitivity matrices across entry and exit multiples.
-* **Scenario Sensitivity:** Evaluates Bull, Base, and Bear operating cases alongside WACC vs. Terminal Growth sensitivity tables.
+* **Spread & Dislocation Monitoring:** Tracks relative-value pair spreads, hedge ratios, and z-score deviations to surface high-conviction mean-reversion setups.
+* **Execution & Position Sizing:** Translates discretionary desk signals into balanced multi-leg sizing and exposure controls.
+* **Interactive Desk Interface (`core/dashboard.py`):** Provides visual spread diagnostics and risk oversight for active pair monitoring.
+* **Automated Validation & Governance:** Includes `pytest` test coverage (`tests/test_pairs_execution.py`) and static AST auditing (`repo_auditor.py`).
 
 ---
 
 ## Mathematical Specifications
 
-### 1. Weighted Average Cost of Capital (WACC)
+### 1. Pair Spread & Z-Score Divergence
 
-$$\text{WACC} = \left(\frac{E}{V} \cdot R_e\right) + \left(\frac{D}{V} \cdot R_d \cdot (1 - T_c)\right)$$
+$$S_t = P_{A,t} - \beta P_{B,t}$$
 
-### 2. Enterprise Value & Gordon Growth Terminal Value
+$$Z_t = \frac{S_t - \mu_S}{\sigma_S}$$
 
-$$\text{EV} = \sum_{t=1}^{5} \frac{\text{FCFF}_t}{(1 + \text{WACC})^t} + \frac{\text{FCFF}_5(1 + g)}{(\text{WACC} - g)(1 + \text{WACC})^5}$$
-
-### 3. Sponsor Internal Rate of Return (IRR)
-
-$$\text{IRR} = \left(\frac{\text{Exit Equity}}{\text{Initial Sponsor Equity}}\right)^{\frac{1}{T}} - 1$$
+Where $\beta$ is the hedge ratio between leg $A$ and leg $B$, and $\mu_S$, $\sigma_S$ are the rolling mean and standard deviation of the spread.
 
 ---
 
 ## Repository Structure
 
 ```text
-buy-side-dcf-lbo-engine/
+Discretionary-Pairs-Execution-Desk/
 ├── .devcontainer/               # Devcontainer configuration for Codespaces
 ├── .github/
 │   └── workflows/
 │       └── ci.yml               # GitHub Actions automated test workflow
 ├── core/
-│   └── financial_valuation_engine.py # DCF & LBO valuation modules
+│   └── dashboard.py             # Desk analytics & visualization module
 ├── tests/
-│   └── test_valuation_engine.py # Automated pytest suite
+│   └── test_pairs_execution.py  # Automated pytest suite
 ├── .gitignore
 ├── LICENSE
+├── main.py                      # Main execution pipeline script
 ├── README.md                    # System documentation
 ├── repo_auditor.py              # Static AST analysis governance tool
 └── requirements.txt             # Python dependencies
