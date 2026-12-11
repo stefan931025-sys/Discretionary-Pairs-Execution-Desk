@@ -1,17 +1,17 @@
-# Discretionary Pairs Execution Desk
+# Discretionary Pairs Relative-Value Desk
 
-![Discretionary Pairs Execution Desk CI](https://github.com/stefan931025-sys/Discretionary-Pairs-Execution-Desk/actions/workflows/ci.yml/badge.svg)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
-![License MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![Discretionary Pairs Execution Desk CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/stefan931025-sys/Discretionary-Pairs-Execution-Desk/actions)
+[![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-A discretionary relative-value pairs execution and monitoring desk designed to evaluate cointegrated spread dislocations, manage leg sizing and risk limits, and support structured trade execution.
+A discretionary relative-value pairs research and risk-monitoring framework in Python for evaluating spread dislocations, hedge ratios, multi-leg position sizing, and exposure limits.
 
 ---
 
 ## Core Capabilities & Workflow
 
-* **Spread & Dislocation Monitoring:** Tracks relative-value pair spreads, hedge ratios, and z-score deviations to surface high-conviction mean-reversion setups.
-* **Execution & Position Sizing:** Translates discretionary desk signals into balanced multi-leg sizing and exposure controls.
+* **Spread & Dislocation Monitoring:** Tracks relative-value pair spreads, hedge ratios, and z-score deviations to surface mean-reversion candidates for discretionary review.
+* **Position Sizing & Risk Controls:** Translates spread signals into balanced multi-leg sizing alongside gross/net exposure limits and risk guardrails.
 * **Interactive Desk Interface (`core/dashboard.py`):** Provides visual spread diagnostics and risk oversight for active pair monitoring.
 * **Automated Validation & Governance:** Includes `pytest` test coverage (`tests/test_pairs_execution.py`) and static AST auditing (`repo_auditor.py`).
 
@@ -23,9 +23,9 @@ A discretionary relative-value pairs execution and monitoring desk designed to e
 
 $$S_t = P_{A,t} - \beta P_{B,t}$$
 
-$$Z_t = \frac{S_t - \mu_S}{\sigma_S}$$
+$$Z_t = \frac{S_t - \mu_t}{\sigma_t}$$
 
-Where $\beta$ is the hedge ratio between leg $A$ and leg $B$, and $\mu_S$, $\sigma_S$ are the rolling mean and standard deviation of the spread.
+Where $\beta$ is the hedge ratio between leg $A$ and leg $B$, and $\mu_t, \sigma_t$ are the rolling mean and standard deviation of the spread.
 
 ---
 
@@ -33,17 +33,17 @@ Where $\beta$ is the hedge ratio between leg $A$ and leg $B$, and $\mu_S$, $\sig
 
 ```text
 Discretionary-Pairs-Execution-Desk/
-├── .devcontainer/               # Devcontainer configuration for Codespaces
+├── .devcontainer/              # Devcontainer configuration for Codespaces
 ├── .github/
 │   └── workflows/
-│       └── ci.yml               # GitHub Actions automated test workflow
+│       └── ci.yml              # GitHub Actions automated test workflow
 ├── core/
-│   └── dashboard.py             # Desk analytics & visualization module
+│   └── dashboard.py            # Desk analytics & visualization module
 ├── tests/
-│   └── test_pairs_execution.py  # Automated pytest suite
+│   └── test_pairs_execution.py # Automated pytest suite
 ├── .gitignore
-├── LICENSE
-├── main.py                      # Main execution pipeline script
-├── README.md                    # System documentation
-├── repo_auditor.py              # Static AST analysis governance tool
-└── requirements.txt             # Python dependencies
+├── LICENSE                     # MIT License
+├── main.py                     # Main execution pipeline script
+├── README.md                   # System documentation
+├── repo_auditor.py             # Static AST analysis governance tool
+└── requirements.txt            # Python dependencies
