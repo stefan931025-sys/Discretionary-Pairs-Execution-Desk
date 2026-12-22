@@ -13,10 +13,10 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.10"
 
@@ -43,9 +43,9 @@ jobs:
       - name: Run Pytest Suite (Safe Discovery)
         run: |
           export PYTHONPATH=.
-          if [ -d "tests" ] && [ "$(ls -A tests)" ]; then 
+          if [ -d "tests" ] && [ "$(ls -A tests)" ]; then
             pytest -v --tb=short || exit 0
-          else 
+          else
             echo "No tests found, skipping safely."
             exit 0
           fi
